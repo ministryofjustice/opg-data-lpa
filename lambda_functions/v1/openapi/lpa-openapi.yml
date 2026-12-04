@@ -185,73 +185,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                required:
-                  - cancellationDate
-                  - invalidDate
-                  - onlineLpaId
-                  - receiptDate
-                  - registrationDate
-                  - rejectedDate
-                  - status
-                  - statusDate
-                  - withdrawnDate
-                  - dispatchDate
-                properties:
-                  cancellationDate:
-                    type: string
-                    format: date
-                    nullable: true
-                    description: The date the LPA was registered
-                    example: '2018-06-30'
-                  invalidDate:
-                    type: string
-                    format: date
-                    nullable: true
-                    description: The date the LPA was registered
-                    example: '2018-06-30'
-                  onlineLpaId:
-                    type: string
-                    example: A22486562341
-                    pattern: '^A\d{11}$'
-                  receiptDate:
-                    type: string
-                    format: date
-                    description: The date the LPA was created
-                    example: '2018-06-30'
-                  rejectedDate:
-                    type: string
-                    format: date
-                    nullable: true
-                    description: The date the LPA was rejected
-                    example: '2018-06-30'
-                  registrationDate:
-                    type: string
-                    format: date
-                    nullable: true
-                    description: The date the LPA was registered
-                    example: '2018-06-30'
-                  statusDate:
-                    type: string
-                    format: date
-                    nullable: true
-                    description: The date the LPA's status was last changed
-                    example: '2018-06-30'
-                  withdrawnDate:
-                    type: string
-                    format: date
-                    nullable: true
-                    description: The date the LPA was withdrawn
-                    example: '2018-06-30'
-                  dispatchDate:
-                    type: string
-                    format: date
-                    nullable: true
-                    description: The date the LPA was dispatched
-                    example: '2018-06-30'
-                  status:
-                    type: string
-                    enum: [Cancelled, Imperfect, Invalid, Pending, Perfect, Rejected, Revoked, Withdrawn, Registered, Payment Pending, Return - unpaid]
+                $ref: '#/components/schemas/OnlineToolLpa'
         '404':
           description: An LPA with the passed ID Not Found
         '400':
@@ -268,6 +202,76 @@ paths:
           description: The Sirius data provider returned an exception
         '504':
           description: The Sirius data provider timed out
+  /lpa-online-tool/lpas/statuses:
+    post:
+      summary: Statuses for several Online Tool IDs
+      description: |
+        Looks up each ID in Sirius (or, when Sirius is unavailable, in the cache) and returns one entry per unique ID.
+        The request succeeds even when some IDs fail; each entry has its own code, mirroring GET /lpa-online-tool/lpas/{lpa_online_tool_id}.
+      security:
+        - sigv4: []
+      x-amazon-apigateway-request-validator: "all"
+      x-amazon-apigateway-integration:
+        uri: arn:aws:apigateway:${region}:lambda:path/2015-03-31/functions/arn:aws:lambda:${region}:${account_id}:function:$${stageVariables.flask_app_name}/invocations
+        responses:
+          default:
+            statusCode: "200"
+        passthroughBehavior: "when_no_match"
+        httpMethod: "POST"
+        contentHandling: "CONVERT_TO_TEXT"
+        type: "aws_proxy"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - ids
+              properties:
+                ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  description: Online Tool IDs. Duplicates are ignored.
+                  items:
+                    type: string
+                    pattern: '^A\d{11}$'
+            example:
+              ids: [A12345678987, A22486562341]
+      responses:
+        '200':
+          description: One entry per unique requested ID, keyed by ID
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: '#/components/schemas/OnlineToolStatus'
+              example:
+                A12345678987:
+                  code: 200
+                  lpa:
+                    cancellationDate: null
+                    dispatchDate: null
+                    invalidDate: null
+                    onlineLpaId: A12345678987
+                    receiptDate: '2018-06-30'
+                    registrationDate: null
+                    rejectedDate: null
+                    status: Pending
+                    statusDate: '2018-06-30'
+                    withdrawnDate: null
+                A22486562341:
+                  code: 404
+        '400':
+          description: Invalid request body
+        '403':
+          description: Authentication failed
+        '429':
+          description: API Gateway throttling limit exceeded
+        '500':
+          description: Unhandeled internal exception within OPG Gateway
   /use-an-lpa/lpas/{uid}:
     get:
       tags:
@@ -388,6 +392,91 @@ components:
       in: "header"
       x-amazon-apigateway-authtype: "awsSigv4"
   schemas:
+    OnlineToolStatus:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: integer
+          enum: [200, 404, 410, 503]
+          description: |
+            200 - found, details in lpa
+            404 - Sirius does not know the ID
+            410 - deleted in Sirius
+            503 - no answer (Sirius unavailable with nothing cached, timed out, or an error)
+        lpa:
+          description: Only present when code is 200
+          allOf:
+            - $ref: '#/components/schemas/OnlineToolLpa'
+    OnlineToolLpa:
+      type: object
+      required:
+        - cancellationDate
+        - invalidDate
+        - onlineLpaId
+        - receiptDate
+        - registrationDate
+        - rejectedDate
+        - status
+        - statusDate
+        - withdrawnDate
+        - dispatchDate
+      properties:
+        cancellationDate:
+          type: string
+          format: date
+          nullable: true
+          description: The date the LPA was registered
+          example: '2018-06-30'
+        invalidDate:
+          type: string
+          format: date
+          nullable: true
+          description: The date the LPA was registered
+          example: '2018-06-30'
+        onlineLpaId:
+          type: string
+          example: A22486562341
+          pattern: '^A\d{11}$'
+        receiptDate:
+          type: string
+          format: date
+          description: The date the LPA was created
+          example: '2018-06-30'
+        rejectedDate:
+          type: string
+          format: date
+          nullable: true
+          description: The date the LPA was rejected
+          example: '2018-06-30'
+        registrationDate:
+          type: string
+          format: date
+          nullable: true
+          description: The date the LPA was registered
+          example: '2018-06-30'
+        statusDate:
+          type: string
+          format: date
+          nullable: true
+          description: The date the LPA's status was last changed
+          example: '2018-06-30'
+        withdrawnDate:
+          type: string
+          format: date
+          nullable: true
+          description: The date the LPA was withdrawn
+          example: '2018-06-30'
+        dispatchDate:
+          type: string
+          format: date
+          nullable: true
+          description: The date the LPA was dispatched
+          example: '2018-06-30'
+        status:
+          type: string
+          enum: [Cancelled, Imperfect, Invalid, Pending, Perfect, Rejected, Revoked, Withdrawn, Registered, Payment Pending, Return - unpaid]
     Healthcheck:
       type: object
       properties:
