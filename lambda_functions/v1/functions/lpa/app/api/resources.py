@@ -8,6 +8,7 @@ from .handlers import (
     get_by_online_tool_id,
     get_by_sirius_uid,
     get_service_status,
+    post_online_tool_ids,
     request_code,
 )
 from .helpers import custom_logger
@@ -92,6 +93,14 @@ def handle_healthcheck_route():
 @api.route("/lpa-online-tool/lpas/<lpa_online_tool_id>", methods=["GET"])
 def handle_lpa_online_tool(lpa_online_tool_id):
     response, status = get_by_online_tool_id(lpa_online_tool_id=lpa_online_tool_id)
+
+    return jsonify(response), status
+
+
+@api.route("/lpa-online-tool/lpa-statuses", methods=["POST"])
+def handle_lpa_online_tool_statuses():
+    body = request.json
+    response, status = post_online_tool_ids(body)
 
     return jsonify(response), status
 
