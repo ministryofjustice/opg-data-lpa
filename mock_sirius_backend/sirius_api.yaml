@@ -52,6 +52,32 @@ paths:
             $ref: '#/definitions/Error'
         '500':
           description: Unexpected error
+  /public/v1/lpas/statuses:
+    post:
+      x-swagger-router-controller: app
+      operationId: lpaStatuses
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: request
+          schema:
+            type: object
+            required:
+              - lpa-online-tool-ids
+            properties:
+              lpa-online-tool-ids:
+                type: array
+                items:
+                  type: string
+      responses:
+        '200':
+          schema:
+            $ref: '#/definitions/LpaCollection'
+        '400':
+          description: Invalid request
+        '500':
+          description: Unexpected error
   /public/v1/lpas/requestCode:
     post:
       x-swagger-router-controller: app
