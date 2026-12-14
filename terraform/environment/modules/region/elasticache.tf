@@ -123,8 +123,11 @@ data "aws_iam_policy_document" "elasticache_kms_key" {
     ]
 
     principals {
-      type        = "AWS"
-      identifiers = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/ci"]
+      type = "AWS"
+      identifiers = [
+        "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/breakglass",
+        "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/opg-data-lpa-${var.environment.account_name}-ci",
+      ]
     }
   }
 
