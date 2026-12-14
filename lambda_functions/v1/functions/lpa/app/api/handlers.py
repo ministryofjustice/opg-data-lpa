@@ -83,6 +83,43 @@ def get_by_online_tool_id(lpa_online_tool_id):
         abort(404)
 
 
+def post_online_tool_ids(body):
+    sirius_url = current_app.sirius.build_sirius_url(
+        endpoint="api/public/v1/lpas/statuses"
+    )
+    try:
+        sirius_status_code, sirius_response = current_app.sirius.send_request_to_sirius(
+            key=None,
+            url=sirius_url,
+            method="POST",
+            data=json.dumps(body) if isinstance(body, dict) else body,
+        )
+    except Exception as e:
+        stack_trace = traceback.format_exc()
+        logger.error(
+            f"Internal server error contacting Sirius: {e} --- {stack_trace}",
+            extra=get_event_details_for_logs(
+                status=500, key=str(body), cache_used=False
+            ),
+        )
+        abort(500)
+    if sirius_status_code != 200:
+        logger.error(
+            f"Sirius error: {sirius_status_code}",
+            extra=get_event_details_for_logs(
+                status=sirius_status_code, key=str(body), cache_used=False
+            ),
+        )
+    else:
+        logger.info(
+            "Post Online Tool IDs - OK",
+            extra=get_event_details_for_logs(
+                status=sirius_status_code, key=str(body), cache_used=False
+            ),
+        )
+    return sirius_response, sirius_status_code
+
+
 def get_by_sirius_uid(sirius_uid):
     sirius_url = generate_sirius_url(sirius_uid=sirius_uid)
 
