@@ -3,6 +3,11 @@ data "aws_sns_topic" "rest_api" {
   region = var.region
 }
 
+data "aws_sns_topic" "extended_support_alarms" {
+  name   = "extended-support-sns-topic"
+  region = var.region
+}
+
 data "aws_sns_topic" "lpa_data_api" {
   name   = "CloudWatch-LPA-Data-to-PagerDuty-${var.environment.account_name}-${var.region}"
   region = var.region
@@ -10,7 +15,7 @@ data "aws_sns_topic" "lpa_data_api" {
 
 resource "aws_cloudwatch_metric_alarm" "rest_api_5xx_errors" {
   actions_enabled     = true
-  alarm_actions       = [data.aws_sns_topic.rest_api.arn]
+  alarm_actions       = [data.aws_sns_topic.rest_api.arn, data.aws_sns_topic.extended_support_alarms.arn]
   alarm_description   = "Number of 5XX Errors returned for LPA Data Rest API in ${terraform.workspace} in ${var.region}"
   alarm_name          = "lpa-${var.environment_name}-rest-api-5xx-errors"
   comparison_operator = "GreaterThanThreshold"
@@ -32,7 +37,7 @@ resource "aws_cloudwatch_metric_alarm" "rest_api_5xx_errors" {
 
 resource "aws_cloudwatch_metric_alarm" "rest_api_high_count" {
   actions_enabled     = true
-  alarm_actions       = [data.aws_sns_topic.rest_api.arn]
+  alarm_actions       = [data.aws_sns_topic.rest_api.arn, data.aws_sns_topic.extended_support_alarms.arn]
   alarm_description   = "Number of requests for LPA Data Rest API in ${terraform.workspace} in ${var.region}"
   alarm_name          = "lpa-${var.environment_name}-rest-api-high-count"
   comparison_operator = "GreaterThanThreshold"
@@ -55,7 +60,7 @@ resource "aws_cloudwatch_metric_alarm" "rest_api_high_count" {
 resource "aws_cloudwatch_metric_alarm" "rest_api_slow_response" {
   count               = var.environment.is_production ? 1 : 0
   actions_enabled     = true
-  alarm_actions       = [data.aws_sns_topic.lpa_data_api.arn]
+  alarm_actions       = [data.aws_sns_topic.lpa_data_api.arn, data.aws_sns_topic.extended_support_alarms.arn]
   alarm_description   = "Average response time over a minute for LPA Data Rest API in ${terraform.workspace} in ${var.region}"
   alarm_name          = "lpa-${var.environment_name}-rest-api-slow-response"
   comparison_operator = "GreaterThanThreshold"
