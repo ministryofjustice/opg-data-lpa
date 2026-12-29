@@ -22,30 +22,30 @@ wheels = [
 
 [[package]]
 name = "boto3"
-version = "1.44.3"
+version = "1.45.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "botocore" },
     { name = "jmespath" },
     { name = "s3transfer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/f3/625dd5a18c17e703f10029e16ccd991802e784b27cc627045f16d60a5d4c/boto3-1.44.3.tar.gz", hash = "sha256:bba566b5cba78db05c5f6c44d219c8f6fb2cd2b923106f767289e4cd0b87b093", size = 112741, upload-time = "2026-11-13T20:16:51.884Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/2a/c0633e084602c3aac45a452f70f07bdc86b2db877925c4a4896c93034886/boto3-1.45.6.tar.gz", hash = "sha256:273fbfef97ca968fbe2accbaab1ca59ae5a367083ef3ac6d5bd5721e01e4ca14", size = 114003, upload-time = "2026-12-21T20:15:58.331Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9a/b5/2807516d854b60f430917590fcfe470bc60c5383cd6b27dc57aa6dc6afea/boto3-1.44.3-py3-none-any.whl", hash = "sha256:8c9c4844c7ce184494b102983696d6cdb09f5307ec7f238ca4ad5849fb14e26b", size = 140155, upload-time = "2026-11-13T20:16:50.577Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/57/038ac933cbcfef4d9bd52c952f2eb1fd6d00cae7caa55ec7f768155a2327/boto3-1.45.6-py3-none-any.whl", hash = "sha256:c74d218881508c21cd38632e5dad9e916b5c6a85527d210fdf8450cc9e399faf", size = 140983, upload-time = "2026-12-21T20:15:57.052Z" },
 ]
 
 [[package]]
 name = "botocore"
-version = "1.44.9"
+version = "1.45.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jmespath" },
     { name = "python-dateutil" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/04/10/cf5cb95dee4b956eb785e5225aa47054872bbcf263241e926fa796c388ce/botocore-1.44.9.tar.gz", hash = "sha256:1f783e0b31f0053f41f4239b7a7e2e73957f25cdc6b2f45d113f1b575a4db10b", size = 17206061, upload-time = "2026-11-21T01:33:31.469Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8f/68/cbab79a297c3d69d450ab69d14e92f839ded4a52602d3ef462b96e7ea763/botocore-1.45.9.tar.gz", hash = "sha256:857414935cdea08675fce33a557246af2cacccb30e9f0017347ab8659ea39e0f", size = 18023026, upload-time = "2026-12-28T20:20:26.29Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/20/ad/f8143d7a78503c3b67d135589cd1da82d3867ed1f37149e64d6f9bef6cfb/botocore-1.44.9-py3-none-any.whl", hash = "sha256:6966752d38514a8e457ea062ea171b2b320c55bad23c8ae4f74f88296e00890d", size = 16905925, upload-time = "2026-11-21T01:33:28.733Z" },
+    { url = "https://files.pythonhosted.org/packages/88/d9/910d90b25bfa1aff6afe51ff1c8ab3e2b7c5d33f971fc571cececeb56312/botocore-1.45.9-py3-none-any.whl", hash = "sha256:dba4c1df6fc3ee5e4f718332628146c87f1897877ddfcb733a9de0670ece6973", size = 17710292, upload-time = "2026-12-28T20:20:21.75Z" },
 ]
 
 [[package]]
@@ -207,15 +207,15 @@ wheels = [
 
 [[package]]
 name = "fakeredis"
-version = "2.40.0"
+version = "2.42.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "redis" },
     { name = "sortedcontainers" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/61/d0/8cbd1339c2a606a0ceda74e1a181248d372bb2c66bc6cf9d954871839ff9/fakeredis-2.40.0.tar.gz", hash = "sha256:16eb05a3e97c37a033c73d1da7e885eb2aa47ba7604cc377144339efa2780a02", size = 332674, upload-time = "2026-10-14T12:46:01.851Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1b/2c/45e69261bbaf3cc5e8ba13b6e66c437c6672dc714724650dcccad65bad23/fakeredis-2.42.0.tar.gz", hash = "sha256:d61574efa23a72cd8e67c1c15a36fea793d379f33d31c7dc1c027f4b977582fa", size = 363828, upload-time = "2026-12-21T14:46:20.028Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c7/e4/6919d3653d72c53d1fb22c97ceb6fa3664cad302994e90ee52279f7eb394/fakeredis-2.40.0-py3-none-any.whl", hash = "sha256:b155ef2442134372eb1cc5664cf5638ccbe0a6dde9d1942153708e2782f315c9", size = 204148, upload-time = "2026-10-14T12:46:00.014Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/dc/abce1984509e4094ca76b41b2a5d1d5b4afea20ec10e9c90c9cfc5749b68/fakeredis-2.42.0-py3-none-any.whl", hash = "sha256:79d20d3721e84ea7f6703b315d6868acefcea16a4aabd2e60d6a25324ecfd5b7", size = 217233, upload-time = "2026-12-21T14:46:18.736Z" },
 ]
 
 [[package]]
@@ -272,15 +272,15 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "boto3", specifier = "==1.44.3" },
+    { name = "boto3", specifier = "==1.45.6" },
     { name = "coverage", specifier = "==7.17.3" },
-    { name = "fakeredis", specifier = "==2.40.0" },
+    { name = "fakeredis", specifier = "==2.42.0" },
     { name = "flask", specifier = "==3.1.3" },
     { name = "jsonschema", specifier = "==4.26.0" },
     { name = "pytest", specifier = "==9.2.0" },
-    { name = "pytest-env", specifier = "==1.8.5" },
+    { name = "pytest-env", specifier = "==1.11.2" },
     { name = "pytest-html", specifier = "==4.2.0" },
-    { name = "pytest-xdist", specifier = "==3.8.0" },
+    { name = "pytest-xdist", specifier = "==3.9.0" },
     { name = "requests-aws4auth", specifier = "==1.4.0" },
 ]
 
@@ -416,15 +416,15 @@ wheels = [
 
 [[package]]
 name = "pytest-env"
-version = "1.8.5"
+version = "1.11.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
     { name = "python-dotenv" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2d/ae/a9397814bd3361623e49198bc110e316c7ac79d2d9d5b993182376a8c8e7/pytest_env-1.8.5.tar.gz", hash = "sha256:992c37efdc1bde2f0783975080ac4cdcea85f36df9d6fe3a835edd01a7e06584", size = 52398, upload-time = "2026-11-04T05:10:54.11Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/67/83bd973b34e3516c7aad02c6985a6509eac271e1a941033b55b3795458cd/pytest_env-1.11.2.tar.gz", hash = "sha256:c5f77ab5512351059ab8d49e163e13207ca31bb36355a07ae590cc813fdbe0ba", size = 70623, upload-time = "2026-12-17T23:55:00.501Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/da/584de88bdcbd8ecb66a1af87ddfc2bc57cd58fa21e974138ac6cb2f78a1b/pytest_env-1.8.5-py3-none-any.whl", hash = "sha256:0e3b3a4c84d3303904005e3b62eab51e197c36735f5862bed229c0ac6f1fd739", size = 10035, upload-time = "2026-11-04T05:10:52.777Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/96/c9273932462e20cfe58546083dfc90a3feb9f620b612cd16240f448ac15c/pytest_env-1.11.2-py3-none-any.whl", hash = "sha256:5f39891c1778f3e422df1585c93a6e7e7efed87007afa4a01b32e0a3b7c64bd5", size = 67983, upload-time = "2026-12-17T23:54:59.395Z" },
 ]
 
 [[package]]
@@ -455,15 +455,16 @@ wheels = [
 
 [[package]]
 name = "pytest-xdist"
-version = "3.8.0"
+version = "3.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "execnet" },
+    { name = "pluggy" },
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/78/b4/439b179d1ff526791eb921115fca8e44e596a13efeda518b9d845a619450/pytest_xdist-3.8.0.tar.gz", hash = "sha256:7e578125ec9bc6050861aa93f2d59f1d8d085595d6551c2c90b6f4fad8d3a9f1", size = 88069, upload-time = "2025-07-01T13:30:59.346Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c4/b3/4ffa3bf16345aa32a161d0cc68de837fb9a01824e37d855d6bedbe5ee57c/pytest_xdist-3.9.0.tar.gz", hash = "sha256:be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8", size = 95780, upload-time = "2026-12-11T10:54:03.92Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ca/31/d4e37e9e550c2b92a9cbc2e4d0b7420a27224968580b5a447f420847c975/pytest_xdist-3.8.0-py3-none-any.whl", hash = "sha256:202ca578cfeb7370784a8c33d6d05bc6e13b4f25b5053c30a152269fd10f0b88", size = 46396, upload-time = "2025-07-01T13:30:56.632Z" },
+    { url = "https://files.pythonhosted.org/packages/65/9e/9993bf7c539a34201a31328348358bab41816f938a448eb59f25b31a2f73/pytest_xdist-3.9.0-py3-none-any.whl", hash = "sha256:e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186", size = 48406, upload-time = "2026-12-11T10:54:02.553Z" },
 ]
 
 [[package]]
